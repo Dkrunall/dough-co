@@ -14,6 +14,16 @@ export const isShopifyConfigured = Boolean(domain && token);
 /** Country carts are created for, so checkout offers delivery there (the bakery only delivers in the UAE). */
 export const shopCountry = process.env.SHOPIFY_COUNTRY ?? "AE";
 
+/**
+ * The store is shared with other brands (e.g. The Daily Spread). Each brand has its
+ * own Shopify collection, and this site only lists, searches or opens products in
+ * this one.
+ */
+export const brandCollection = process.env.SHOPIFY_BRAND_COLLECTION ?? "dough-co";
+const inBrand = (p: { collections: { nodes: { handle: string }[] } }) =>
+  p.collections.nodes.some((c) => c.handle === brandCollection);
+const ownProducts = <T extends { collections: { nodes: { handle: string }[] } }>(products: T[]) => products.filter(inBrand);
+
 /** Shopify-hosted customer account (sign in, orders, addresses). */
 export const accountUrl = domain ? `https://${domain}/account` : null;
 
@@ -57,6 +67,7 @@ const PRODUCT_FIELDS = /* GraphQL */ `
     images(first: 8) { nodes { url altText } }
     priceRange { minVariantPrice { amount currencyCode } }
     variants(first: 20) { nodes { id title availableForSale price { amount currencyCode } } }
+    collections(first: 20) { nodes { handle } }
   }
 `;
 
@@ -69,25 +80,19 @@ export type ShopifyProduct = {
   images: { nodes: ShopifyImage[] };
   priceRange: { minVariantPrice: Money };
   variants: { nodes: { id: string; title: string; availableForSale: boolean; price: Money }[] };
+  collections: { nodes: { handle: string }[] };
 };
 
+/** All of this brand's products, or one category (a collection handle) within them. */
 export async function fetchProducts(collectionHandle?: string) {
-  if (collectionHandle) {
-    const data = await shopifyFetch<{ collection: { products: { nodes: ShopifyProduct[] } } | null }>(
-      `${PRODUCT_FIELDS}
-      query CollectionProducts($handle: String!) {
-        collection(handle: $handle) { products(first: 100) { nodes { ...ProductFields } } }
-      }`,
-      { handle: collectionHandle },
-    );
-    return data.collection?.products.nodes ?? [];
-  }
-
-  const data = await shopifyFetch<{ products: { nodes: ShopifyProduct[] } }>(
+  const data = await shopifyFetch<{ collection: { products: { nodes: ShopifyProduct[] } } | null }>(
     `${PRODUCT_FIELDS}
-    query Products { products(first: 100, sortKey: BEST_SELLING) { nodes { ...ProductFields } } }`,
+    query CollectionProducts($handle: String!) {
+      collection(handle: $handle) { products(first: 250, sortKey: BEST_SELLING) { nodes { ...ProductFields } } }
+    }`,
+    { handle: collectionHandle ?? brandCollection },
   );
-  return data.products.nodes;
+  return ownProducts(data.collection?.products.nodes ?? []);
 }
 
 /** Shopify's product search (matches title, type, tags, description). */
@@ -97,7 +102,7 @@ export async function searchShopifyProducts(query: string) {
     query Search($query: String!) { products(first: 50, query: $query) { nodes { ...ProductFields } } }`,
     { query },
   );
-  return data.products.nodes;
+  return ownProducts(data.products.nodes);
 }
 
 export async function fetchProduct(handle: string) {
@@ -106,7 +111,8 @@ export async function fetchProduct(handle: string) {
     query Product($handle: String!) { product(handle: $handle) { ...ProductFields } }`,
     { handle },
   );
-  return data.product;
+  // Another brand's product must not open on this site.
+  return data.product && inBrand(data.product) ? data.product : null;
 }
 
 /* ── Cart ────────────────────────────────────────────────── */
