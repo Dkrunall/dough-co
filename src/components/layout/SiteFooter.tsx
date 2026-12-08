@@ -17,7 +17,10 @@ export default function SiteFooter() {
           <Link href="/gifts" className="hover:text-accent">Gifts</Link>
           <Link href="/our-story" className="hover:text-accent">Our Story</Link>
         </nav>
-        <p className="text-xs text-muted">© {new Date().getFullYear()} Dough &amp; Co. · Baked in Dubai</p>
+        <div className="grid gap-1 text-xs text-muted">
+          <p>© {new Date().getFullYear()} Dough &amp; Co. · Baked in Dubai</p>
+          <p>Managed by Peninsula Hospitality Group</p>
+        </div>
       </div>
     </footer>
   );
