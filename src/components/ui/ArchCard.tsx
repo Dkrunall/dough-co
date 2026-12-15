@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PLACEHOLDER_IMAGE } from "@/lib/products";
+import { delay } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -9,13 +10,15 @@ type Props = {
   title: string;
   /** Row under the title, e.g. a "Shop →" link or price. */
   children?: React.ReactNode;
+  /** Position in its grid, for a staggered entrance. */
+  index?: number;
 };
 
 /** Arch-topped image card used for the home collection row and the shop grid. */
-export default function ArchCard({ href, image, title, children }: Props) {
+export default function ArchCard({ href, image, title, children, index = 0 }: Props) {
   return (
-    <article className="group flex flex-col">
-      <Link href={href} className="relative block aspect-[3/4] overflow-hidden rounded-t-full bg-sand">
+    <article data-reveal style={delay((index % 4) * 90)} className="group flex flex-col">
+      <Link href={href} className="relative block aspect-[3/4] overflow-hidden rounded-t-full bg-sand shadow-[0_0_0_rgba(0,0,0,0)] transition-[transform,box-shadow] duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_18px_30px_-20px_rgba(58,36,24,0.45)]">
         <Image
           src={image}
           alt={title}

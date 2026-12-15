@@ -13,9 +13,9 @@ export default function SiteFooter() {
           className="h-16 w-auto"
         />
         <nav className="flex gap-8 text-[11px] font-medium uppercase tracking-[0.18em]">
-          <Link href="/shop" className="hover:text-accent">Shop</Link>
-          <Link href="/gifts" className="hover:text-accent">Gifts</Link>
-          <Link href="/our-story" className="hover:text-accent">Our Story</Link>
+          <Link href="/shop" className="link-underline hover:text-accent">Shop</Link>
+          <Link href="/gifts" className="link-underline hover:text-accent">Gifts</Link>
+          <Link href="/our-story" className="link-underline hover:text-accent">Our Story</Link>
         </nav>
         <div className="grid gap-1 text-xs text-muted">
           <p>© {new Date().getFullYear()} Dough &amp; Co. · Baked in Dubai</p>

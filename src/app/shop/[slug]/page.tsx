@@ -6,6 +6,7 @@ import { ArrowRight, BadgeCheck, ChevronRight, CookingPot, Plus, Star, Truck } f
 import AddToCart from "@/components/shop/AddToCart";
 import ProductGallery from "@/components/shop/ProductGallery";
 import { getProduct, getProducts } from "@/lib/catalog";
+import { delay } from "@/lib/motion";
 import { productPrice } from "@/lib/products";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -86,7 +87,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
 
           {/* Right column: details */}
-          <div className="md:pt-4">
+          <div style={delay(120)} className="animate-rise md:pt-4">
             <h1 className="max-w-[12ch] text-[clamp(38px,4.2vw,58px)] leading-[1.08]">{product.name}</h1>
             <p className="mt-6 text-lg tracking-[0.1em]">{productPrice(product)}</p>
 
@@ -118,10 +119,10 @@ export default async function ProductPage({ params }: Props) {
 
             <div className="mt-12 max-w-md border-t border-line">
               {DETAILS.map((d) => (
-                <details key={d.title} className="group border-b border-line">
+                <details key={d.title} className="smooth group border-b border-line">
                   <summary className="flex cursor-pointer items-center justify-between py-6 text-[11px] font-medium uppercase tracking-[0.18em]">
                     {d.title}
-                    <Plus className="size-4 transition-transform group-open:rotate-45" strokeWidth={1.3} />
+                    <Plus className="size-4 transition-transform duration-300 group-open:rotate-45" strokeWidth={1.3} />
                   </summary>
                   <p className="pb-6 text-sm leading-relaxed text-foreground/75">{d.body}</p>
                 </details>

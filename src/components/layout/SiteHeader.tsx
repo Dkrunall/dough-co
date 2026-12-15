@@ -17,7 +17,7 @@ export default function SiteHeader() {
 
   return (
     // No backdrop-blur on the header: it would trap the mobile menu's fixed overlay inside it.
-    <header className="sticky top-0 z-40 border-b border-line/60 bg-background">
+    <header data-site-header className="sticky top-0 z-40 border-b border-line/60 bg-background">
       <div className="page-container grid h-20 grid-cols-[1fr_auto_1fr] items-center md:h-24">
         {/* Phones: menu button + search. Desktop: text links. */}
         <div className="flex items-center gap-4 md:hidden">
@@ -28,7 +28,7 @@ export default function SiteHeader() {
         </div>
         <nav className="hidden items-center gap-12 text-[11px] font-medium uppercase tracking-[0.18em] md:flex">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="whitespace-nowrap transition-colors hover:text-accent">
+            <Link key={item.href} href={item.href} className="link-underline whitespace-nowrap transition-colors hover:text-accent">
               {item.label}
             </Link>
           ))}
@@ -41,7 +41,7 @@ export default function SiteHeader() {
             width={1011}
             height={874}
             priority
-            className="h-14 w-auto md:h-[74px]"
+            className="site-logo h-14 w-auto md:h-[74px]"
           />
         </Link>
 

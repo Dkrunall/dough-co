@@ -5,6 +5,8 @@ import CartProvider from "@/components/cart/CartProvider";
 import SiteHeader from "@/components/layout/SiteHeader";
 import { isShopifyConfigured } from "@/lib/shopify";
 import SiteFooter from "@/components/layout/SiteFooter";
+import HeaderScroll from "@/components/motion/HeaderScroll";
+import RevealOnScroll from "@/components/motion/RevealOnScroll";
 import "./globals.css";
 
 const display = Gilda_Display({
@@ -54,6 +56,8 @@ export default function RootLayout({
           </main>
           <SiteFooter />
           <CartDrawer />
+          <HeaderScroll />
+          <RevealOnScroll />
         </CartProvider>
       </body>
     </html>

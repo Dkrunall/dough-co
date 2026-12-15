@@ -14,12 +14,12 @@ export function ButtonLink({ href, children, className }: Props) {
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center gap-4 bg-cocoa px-8 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-background transition-colors hover:bg-foreground/85",
+        "group inline-flex items-center gap-4 bg-cocoa px-8 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-background transition-[background-color,transform] duration-300 hover:bg-foreground/85 active:scale-[0.97]",
         className,
       )}
     >
       {children}
-      <ArrowRight className="size-3.5" strokeWidth={1.5} />
+      <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={1.5} />
     </Link>
   );
 }

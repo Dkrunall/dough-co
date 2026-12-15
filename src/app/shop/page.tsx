@@ -24,7 +24,7 @@ export default async function ShopPage({
   return (
     <div className="bg-surface">
       <div className="page-container py-14 md:py-20">
-        <h1 className="text-[clamp(44px,5.5vw,76px)] leading-none">Cookies &amp; Bakes</h1>
+        <h1 className="animate-rise text-[clamp(44px,5.5vw,76px)] leading-none">Cookies &amp; Bakes</h1>
 
         <ScrollActiveTab
           label="Menu categories"
@@ -86,8 +86,8 @@ export default async function ShopPage({
 
         {products.length > 0 ? (
           <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-4 md:gap-x-8">
-            {products.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+            {products.map((p, i) => (
+              <ProductCard key={p.slug} product={p} index={i} />
             ))}
           </div>
         ) : (

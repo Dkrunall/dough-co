@@ -13,7 +13,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   return (
     <div className="bg-surface">
       <div className="page-container py-14 md:py-20">
-        <h1 className="text-[clamp(44px,5.5vw,76px)] leading-none">Search</h1>
+        <h1 className="animate-rise text-[clamp(44px,5.5vw,76px)] leading-none">Search</h1>
 
         <form action="/search" role="search" className="mt-10 flex max-w-2xl items-center border-b border-foreground/40">
           <Search className="size-5 shrink-0 text-foreground/60" strokeWidth={1.4} />
@@ -39,8 +39,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
         {results.length > 0 ? (
           <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-4 md:gap-x-8">
-            {results.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+            {results.map((p, i) => (
+              <ProductCard key={p.slug} product={p} index={i} />
             ))}
           </div>
         ) : (
