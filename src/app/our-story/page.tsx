@@ -48,10 +48,13 @@ export default function OurStoryPage() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="@container relative overflow-hidden bg-background">
-        {/* Full-bleed: the photo runs to the right edge; the text lines up with the page container. */}
-        <div className="relative grid md:min-h-[calc(100vh-6rem)] md:grid-cols-[1fr_1.15fr]">
-          <div className="flex flex-col justify-center px-5 py-16 md:py-20 md:pl-[max(3.5rem,calc((100cqw-1320px)/2+3.5rem))] md:pr-16">
+      <section className="@container relative overflow-hidden bg-sand">
+        {/* Split hero, edge to edge: a sand panel on the left (text lined up with the page container)
+            and the photo on the right. */}
+        <div className="relative grid md:min-h-[calc(100vh-6rem)] md:grid-cols-2">
+          <div className="relative flex flex-col justify-center overflow-hidden px-5 py-16 md:py-20 md:pl-[max(3.5rem,calc((100cqw-1320px)/2+3.5rem))] md:pr-16">
+            <Monogram className="-bottom-12 -right-12 w-56 opacity-[0.07] md:-bottom-24 md:-right-16 md:w-[340px]" />
+            <span aria-hidden className="absolute inset-y-10 right-0 hidden w-px bg-accent/30 md:block" />
             <p className="animate-rise mb-6 text-[11px] font-medium uppercase tracking-[0.3em] text-foreground/75">
               Our Story
             </p>
@@ -73,7 +76,7 @@ export default function OurStoryPage() {
               alt="Icing sugar being dusted over a freshly baked pastry"
               fill
               priority
-              sizes="(min-width: 768px) 55vw, 100vw"
+              sizes="(min-width: 768px) 50vw, 100vw"
               className="animate-slow-zoom object-cover"
             />
           </div>
