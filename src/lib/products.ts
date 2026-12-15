@@ -39,6 +39,8 @@ export type Product = {
   variants: Variant[];
   available: boolean;
   category?: Category;
+  /** Shopify collection handles the product belongs to. */
+  collections?: string[];
   image: string;
   gallery: string[];
   description: string;
@@ -141,4 +143,10 @@ export function productPrice(p: Product) {
 export function formatPrice(price: number | string, currency = "AED") {
   const n = Number(price);
   return `${currency} ${Number.isInteger(n) ? n : n.toFixed(2)}`;
+}
+
+/** The menu section a product belongs to, for breadcrumbs and "you may also like". */
+export function categoryOf(product: Product): { slug: Category; label: string } | undefined {
+  const handles = product.collections ?? (product.category ? [product.category] : []);
+  return [...CATEGORIES, ...MORE_CATEGORIES].find((c) => handles.includes(c.slug));
 }

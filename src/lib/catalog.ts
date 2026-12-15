@@ -33,6 +33,7 @@ function fromShopify(p: ShopifyProduct): Product {
     available: p.availableForSale && variants.some((v) => v.available),
     image,
     gallery: images.length ? images : [image],
+    collections: p.collections.nodes.map((c) => c.handle),
     description: p.description,
   };
 }
@@ -58,4 +59,13 @@ export async function getProduct(slug: string): Promise<Product | undefined> {
   if (!isShopifyConfigured) return PRODUCTS.find((p) => p.slug === slug);
   const product = await fetchProduct(slug);
   return product ? fromShopify(product) : undefined;
+}
+
+/** Up to `limit` other products, from the same menu section first. */
+export async function getRelatedProducts(product: Product, category: string | undefined, limit = 4) {
+  const others = (list: Product[]) => list.filter((p) => p.slug !== product.slug);
+  const sameSection = category ? others(await getProducts(category)) : [];
+  if (sameSection.length >= limit) return sameSection.slice(0, limit);
+  const rest = others(await getProducts()).filter((p) => !sameSection.some((s) => s.slug === p.slug));
+  return [...sameSection, ...rest].slice(0, limit);
 }

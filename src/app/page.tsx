@@ -1,5 +1,6 @@
 import Image from "next/image";
 import ArchCard from "@/components/ui/ArchCard";
+import Marquee from "@/components/decor/Marquee";
 import { ArrowLink, ButtonLink } from "@/components/ui/Links";
 import { delay } from "@/lib/motion";
 
@@ -63,6 +64,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Marquee />
 
       {/* ── Boxed indulgence ── */}
       <section className="relative overflow-hidden bg-sand">

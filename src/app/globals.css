@@ -229,3 +229,19 @@ input[type="search"]::-webkit-search-cancel-button {
     transform: none;
   }
 }
+
+/* Scrolling menu ribbon. The track holds the row twice, so -50% loops seamlessly. */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+}

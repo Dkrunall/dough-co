@@ -27,7 +27,7 @@ export default function ProductGallery({ images, alt }: { images: string[]; alt:
           ))}
         </div>
       )}
-      <div className="relative aspect-[4/5] max-h-[680px] flex-1 md:aspect-[9/16] overflow-hidden bg-sand">
+      <div className="relative aspect-[4/5] max-h-[760px] flex-1 overflow-hidden bg-sand">
         <Image
           src={images[active]}
           alt={alt}
