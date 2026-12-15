@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Search, User } from "lucide-react";
+import { User } from "lucide-react";
 import CartButton from "@/components/cart/CartButton";
+import HeaderSearch from "@/components/layout/HeaderSearch";
 import MobileMenu from "@/components/layout/MobileMenu";
 import { isCustomerAccountConfigured } from "@/lib/customer-account";
 import { accountUrl } from "@/lib/shopify";
@@ -22,9 +23,7 @@ export default function SiteHeader() {
         {/* Phones: menu button + search. Desktop: text links. */}
         <div className="flex items-center gap-4 md:hidden">
           <MobileMenu nav={NAV} accountHref={accountHref} />
-          <Link href="/search" aria-label="Search" className="transition-colors hover:text-accent">
-            <Search className="size-[18px]" strokeWidth={1.4} />
-          </Link>
+          <HeaderSearch iconClassName="size-[18px]" />
         </div>
         <nav className="hidden items-center gap-12 text-[11px] font-medium uppercase tracking-[0.18em] md:flex">
           {NAV.map((item) => (
@@ -46,9 +45,7 @@ export default function SiteHeader() {
         </Link>
 
         <div className="flex items-center justify-end gap-4 md:gap-7">
-          <Link href="/search" aria-label="Search" className="hidden transition-colors hover:text-accent md:block">
-            <Search className="size-5" strokeWidth={1.4} />
-          </Link>
+          <HeaderSearch className="hidden md:block" iconClassName="size-5" />
           {accountHref &&
             (accountHref.startsWith("/") ? (
               <Link href={accountHref} aria-label="My account" className="transition-colors hover:text-accent">

@@ -90,3 +90,25 @@ export async function getFeaturedProducts(limit = 8): Promise<Product[]> {
   for (const p of pool) if (picked.length < limit && !has(p)) picked.push(p);
   return picked;
 }
+
+/**
+ * As-you-type suggestions: every word is matched as a prefix ("croiss" finds croissants).
+ * Characters with meaning in Shopify's search syntax are stripped.
+ */
+export async function suggestProducts(query: string, limit = 6): Promise<Product[]> {
+  const words = query
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s'-]/gu, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 6);
+  if (!words.length) return [];
+  if (!isShopifyConfigured) {
+    return PRODUCTS.filter((p) => {
+      const text = `${p.name} ${p.category ?? ""}`.toLowerCase();
+      return words.every((w) => text.includes(w));
+    }).slice(0, limit);
+  }
+  const results = await searchShopifyProducts(words.map((w) => `${w}*`).join(" "));
+  return results.map(fromShopify).slice(0, limit);
+}

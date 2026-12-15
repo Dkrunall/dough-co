@@ -245,3 +245,22 @@ input[type="search"]::-webkit-search-cancel-button {
     animation: none !important;
   }
 }
+
+/* Header search dropdown: panel slides down, page dims, suggestion cards pop in. */
+@keyframes search-drop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes search-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.search-drop {
+  animation: search-drop 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.search-fade {
+  animation: search-fade 0.25s ease-out both;
+}
+.search-card {
+  animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
