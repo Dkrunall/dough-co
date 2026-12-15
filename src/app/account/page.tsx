@@ -7,7 +7,11 @@ import { fetchCustomer, getSession, isCustomerAccountConfigured } from "@/lib/cu
 import { formatPrice } from "@/lib/products";
 import { accountUrl } from "@/lib/shopify";
 
-export const metadata: Metadata = { title: "My Account" };
+export const metadata: Metadata = {
+  title: "My Account",
+  description: "Sign in to see your Dough & Co. orders and saved addresses.",
+  robots: { index: false },
+};
 
 const ERRORS: Record<string, string> = {
   signin: "We couldn't sign you in. Please try again.",

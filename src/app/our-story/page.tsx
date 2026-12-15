@@ -8,7 +8,11 @@ import Ornament from "@/components/decor/Ornament";
 import { ArrowLink, ButtonLink } from "@/components/ui/Links";
 import { delay } from "@/lib/motion";
 
-export const metadata: Metadata = { title: "Our Story" };
+export const metadata: Metadata = {
+  title: "Our Story",
+  description:
+    "Dough & Co. was born from a simple belief: exceptional bakes can make everyday moments a little more special.",
+};
 
 const VALUES = [
   {

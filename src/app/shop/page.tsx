@@ -7,7 +7,11 @@ import { getProducts } from "@/lib/catalog";
 import { CATEGORIES, MORE_CATEGORIES } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Cookies & Bakes" };
+export const metadata: Metadata = {
+  title: "Cookies & Bakes",
+  description:
+    "Shop the Dough & Co. menu: viennoiserie, cruffins, croffles, cookies, tea cakes, tarts and pastries, delivered across Dubai.",
+};
 
 const inactive = "text-foreground/55 hover:text-foreground";
 const tabClass = "shrink-0 whitespace-nowrap pb-3 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors";

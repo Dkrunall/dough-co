@@ -4,7 +4,11 @@ import ProductCard from "@/components/shop/ProductCard";
 import { ArrowLink } from "@/components/ui/Links";
 import { searchProducts } from "@/lib/catalog";
 
-export const metadata: Metadata = { title: "Search" };
+export const metadata: Metadata = {
+  title: "Search",
+  description: "Search the Dough & Co. menu.",
+  robots: { index: false },
+};
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = ((await searchParams).q ?? "").slice(0, 100);

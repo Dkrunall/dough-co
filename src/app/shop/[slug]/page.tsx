@@ -12,7 +12,7 @@ import AddToCart from "@/components/shop/AddToCart";
 import ProductGallery from "@/components/shop/ProductGallery";
 import { getProduct, getProducts, getRelatedProducts } from "@/lib/catalog";
 import { delay } from "@/lib/motion";
-import { categoryOf, productPrice } from "@/lib/products";
+import { categoryOf, PLACEHOLDER_IMAGE, productPrice } from "@/lib/products";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -22,7 +22,25 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct((await params).slug);
-  return { title: product?.name };
+  if (!product) return {};
+  const text = product.description?.replace(/\s+/g, " ").trim();
+  const description =
+    text && text.length > 0
+      ? text.length > 155
+        ? `${text.slice(0, 152).trimEnd()}…`
+        : text
+      : `Order ${product.name} from Dough & Co. — ${productPrice(product).replace(/^From/, "from")}, delivered across Dubai.`;
+  const image = product.image !== PLACEHOLDER_IMAGE ? product.image : undefined;
+  return {
+    title: product.name,
+    description,
+    alternates: { canonical: `/shop/${product.slug}` },
+    openGraph: {
+      title: `${product.name} | Dough & Co.`,
+      description,
+      ...(image ? { images: [{ url: image, alt: product.name }] } : {}),
+    },
+  };
 }
 
 const FEATURES = [
