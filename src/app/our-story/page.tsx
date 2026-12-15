@@ -49,20 +49,20 @@ export default function OurStoryPage() {
     <>
       {/* ── Hero ── */}
       <section className="@container relative overflow-hidden bg-sand">
-        {/* Split hero, edge to edge: a sand panel on the left (text lined up with the page container)
-            and the photo on the right. */}
+        {/* Split hero, edge to edge: a sand panel on the left and the photo on the right.
+            The text sits close to the left edge so the panel doesn't leave an empty band. */}
         <div className="relative grid md:min-h-[calc(100vh-6rem)] md:grid-cols-2">
-          <div className="relative flex flex-col justify-center overflow-hidden px-5 py-16 md:py-20 md:pl-[max(3.5rem,calc((100cqw-1320px)/2+3.5rem))] md:pr-16">
+          <div className="relative flex flex-col justify-center overflow-hidden px-5 py-16 md:py-20 md:pl-[clamp(3.5rem,7cqw,8rem)] md:pr-[clamp(3rem,5cqw,6rem)]">
             <Monogram className="-bottom-12 -right-12 w-56 opacity-[0.07] md:-bottom-24 md:-right-16 md:w-[340px]" />
             <span aria-hidden className="absolute inset-y-10 right-0 hidden w-px bg-accent/30 md:block" />
             <p className="animate-rise mb-6 text-[11px] font-medium uppercase tracking-[0.3em] text-foreground/75">
               Our Story
             </p>
-            <h1 style={delay(120)} className="animate-rise max-w-[9ch] text-[clamp(48px,5.5vw,84px)] leading-[1.02]">
+            <h1 style={delay(120)} className="animate-rise max-w-[10ch] text-[clamp(48px,6vw,104px)] leading-[1.02]">
               A Love for Baking. A Brighter Everyday.
             </h1>
             <Ornament className="animate-rise mt-8 [--delay:200ms]" />
-            <p style={delay(260)} className="animate-rise mt-8 max-w-sm text-[15px] leading-relaxed text-foreground/80">
+            <p style={delay(260)} className="animate-rise mt-8 max-w-md text-[15px] leading-relaxed text-foreground/80 md:text-base">
               Dough &amp; Co. was born from a simple belief — that exceptional bakes can make everyday moments a
               little more special.
             </p>
