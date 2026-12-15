@@ -30,7 +30,7 @@ export function ArrowLink({ href, children, className }: Props) {
     <Link
       href={href}
       className={cn(
-        "group inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors hover:text-accent",
+        "group inline-flex shrink-0 items-center gap-3 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.2em] transition-colors hover:text-accent",
         className,
       )}
     >
