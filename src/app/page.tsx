@@ -1,7 +1,10 @@
 import Image from "next/image";
 import ArchCard from "@/components/ui/ArchCard";
 import Marquee from "@/components/decor/Marquee";
+import Ornament from "@/components/decor/Ornament";
+import ProductCard from "@/components/shop/ProductCard";
 import { ArrowLink, ButtonLink } from "@/components/ui/Links";
+import { getFeaturedProducts } from "@/lib/catalog";
 import { delay } from "@/lib/motion";
 
 const COLLECTION = [
@@ -11,7 +14,9 @@ const COLLECTION = [
   { label: "Gifts & Hampers", href: "/gifts", image: "/assets/mock/col-gifts.jpg" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const featured = await getFeaturedProducts(8);
+
   return (
     <>
       {/* ── Hero ── */}
@@ -64,6 +69,27 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── Products ── */}
+      {featured.length > 0 && (
+        <section className="bg-surface">
+          <div className="page-container py-20 md:py-24">
+            <div data-reveal className="flex flex-col items-center text-center">
+              <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-accent">Freshly Baked</p>
+              <h2 className="mt-3 text-[clamp(32px,3.4vw,48px)] leading-tight">Fresh From the Menu</h2>
+              <Ornament align="center" className="mt-5" />
+            </div>
+            <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-4 md:gap-x-8">
+              {featured.map((p, i) => (
+                <ProductCard key={p.slug} product={p} index={i} />
+              ))}
+            </div>
+            <div data-reveal className="mt-16 flex justify-center">
+              <ButtonLink href="/shop">Shop the Full Menu</ButtonLink>
+            </div>
+          </div>
+        </section>
+      )}
 
       <Marquee />
 

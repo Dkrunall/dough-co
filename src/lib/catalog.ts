@@ -1,5 +1,5 @@
 import "server-only";
-import { PLACEHOLDER_IMAGE, PRODUCTS, type Product } from "@/lib/products";
+import { CATEGORIES, MORE_CATEGORIES, PLACEHOLDER_IMAGE, PRODUCTS, type Product } from "@/lib/products";
 import {
   fetchProduct,
   fetchProducts,
@@ -68,4 +68,25 @@ export async function getRelatedProducts(product: Product, category: string | un
   if (sameSection.length >= limit) return sameSection.slice(0, limit);
   const rest = others(await getProducts()).filter((p) => !sameSection.some((s) => s.slug === p.slug));
   return [...sameSection, ...rest].slice(0, limit);
+}
+
+/**
+ * Up to `limit` products with real photos for the home page, taking one from each menu section
+ * in turn so the selection shows the range of the menu.
+ */
+export async function getFeaturedProducts(limit = 8): Promise<Product[]> {
+  const pool = (await getProducts()).filter((p) => p.image !== PLACEHOLDER_IMAGE && p.available);
+  const sections = [...CATEGORIES, ...MORE_CATEGORIES].map((c) =>
+    pool.filter((p) => (p.collections ?? (p.category ? [p.category] : [])).includes(c.slug)),
+  );
+  const picked: Product[] = [];
+  const has = (p: Product) => picked.some((q) => q.slug === p.slug);
+  for (let round = 0; picked.length < limit && sections.some((s) => s.length > round); round++) {
+    for (const section of sections) {
+      const p = section[round];
+      if (p && !has(p) && picked.length < limit) picked.push(p);
+    }
+  }
+  for (const p of pool) if (picked.length < limit && !has(p)) picked.push(p);
+  return picked;
 }
