@@ -7,8 +7,8 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <ArchCard href={href} image={product.image} title={product.name}>
-      <div className="mt-4 flex items-center justify-between gap-4">
-        <span className="text-xs tracking-[0.15em] text-foreground/75">{productPrice(product)}</span>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 md:mt-4">
+        <span className="whitespace-nowrap text-[11px] tracking-[0.12em] text-foreground/75 md:text-xs md:tracking-[0.15em]">{productPrice(product)}</span>
         <ArrowLink href={href}>Shop</ArrowLink>
       </div>
     </ArchCard>

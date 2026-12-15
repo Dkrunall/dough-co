@@ -58,7 +58,7 @@ export default function AddToCart({ variants, currency, available }: Props) {
         </fieldset>
       )}
 
-      <div className="flex gap-4">
+      <div className="flex gap-3 md:gap-4">
         <div className="flex h-12 items-center border border-foreground/30">
           <button
             aria-label="Decrease quantity"
@@ -79,7 +79,7 @@ export default function AddToCart({ variants, currency, available }: Props) {
         <button
           onClick={onAdd}
           disabled={!canBuy || adding}
-          className="h-12 flex-1 bg-cocoa px-6 text-[11px] font-medium uppercase tracking-[0.2em] text-background transition-colors hover:bg-foreground/85 disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-12 flex-1 whitespace-nowrap bg-cocoa px-4 text-[11px] font-medium uppercase tracking-[0.14em] md:px-6 md:tracking-[0.2em] text-background transition-colors hover:bg-foreground/85 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {label}
         </button>

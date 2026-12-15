@@ -7,8 +7,8 @@ import { ButtonLink } from "@/components/ui/Links";
 export const metadata: Metadata = { title: "Gifting" };
 
 const BOXES = [
-  { name: "Signature Gift Box", note: "From AED 120", image: "/assets/mock/gift-signature.jpg" },
-  { name: "Celebration Box", note: "From AED 220", image: "/assets/mock/gift-celebration.jpg" },
+  { name: "Signature Gift Box", note: "Shop the Menu", image: "/assets/mock/gift-signature.jpg" },
+  { name: "Celebration Box", note: "Shop the Menu", image: "/assets/mock/gift-celebration.jpg" },
   { name: "Custom Box", note: "Build Your Own", image: "/assets/mock/gift-custom.jpg" },
 ];
 

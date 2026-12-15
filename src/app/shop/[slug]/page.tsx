@@ -22,21 +22,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const FEATURES = [
   { icon: CookingPot, label: "Freshly Baked" },
   { icon: BadgeCheck, label: "Premium Ingredients" },
-  { icon: Truck, label: "Same Day Delivery in Dubai" },
+  { icon: Truck, label: "Delivered Across Dubai" },
 ];
 
+/** General notes shown under every product. Product-specific copy comes from Shopify's description. */
 const DETAILS = [
   {
-    title: "Ingredients",
-    body: "Butter, brown sugar, free-range eggs, wheat flour, Belgian dark chocolate (cocoa mass, sugar, cocoa butter, soy lecithin), vanilla, baking soda, flaky sea salt.",
-  },
-  {
     title: "Allergen Information",
-    body: "Contains wheat (gluten), milk, eggs and soy. Baked in a kitchen that also handles nuts and sesame.",
+    body: "Our bakes are made in a kitchen that handles wheat, milk, eggs and nuts. If you have an allergy, please get in touch before ordering.",
   },
   {
     title: "Delivery Information",
-    body: "Order before 2 pm for same-day delivery anywhere in Dubai. Best enjoyed within 3 days; warm for 10 seconds for that fresh-from-the-oven texture.",
+    body: "We deliver across Dubai. Delivery options, times and fees are shown at checkout before you pay.",
+  },
+  {
+    title: "Storage & Freshness",
+    body: "Best enjoyed on the day of delivery. Keep in a cool, dry place, and refrigerate anything with cream or fresh fruit.",
   },
 ];
 
@@ -47,20 +48,20 @@ export default async function ProductPage({ params }: Props) {
   return (
     <div className="bg-surface">
       <div className="page-container pb-20 pt-6">
-        <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs text-foreground/70">
+        <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-foreground/70">
           <Link href="/" className="hover:text-accent">Home</Link>
           <ChevronRight className="size-3" />
           <Link href="/shop" className="hover:text-accent">Cookies &amp; Bakes</Link>
           <ChevronRight className="size-3" />
-          <span>{product.name}</span>
+          <span aria-current="page">{product.name}</span>
         </nav>
 
-        <div className="grid gap-12 md:grid-cols-[minmax(0,520px)_1fr] md:gap-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,520px)_1fr] md:gap-16">
           {/* Left column: gallery + pairing */}
-          <div className="space-y-6">
+          <div className="contents md:block md:space-y-6">
             <ProductGallery images={product.gallery} alt={product.name} />
 
-            <Link href="/shop" className="group flex items-stretch bg-sand">
+            <Link href="/shop" className="group order-last flex items-stretch bg-sand md:order-none">
               <div className="relative w-[38%] shrink-0">
                 <Image
                   src="/assets/mock/pd-pair.jpg"

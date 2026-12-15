@@ -162,7 +162,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 function SignIn({ message, href = "/account/login" }: { message?: string; href?: string }) {
   return (
     <div className="bg-surface">
-      <div className="page-container flex min-h-[60vh] flex-col items-start justify-center py-20">
+      <div className="page-container flex min-h-[calc(100svh-15rem)] flex-col items-start justify-center py-20">
         <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.3em] text-foreground/75">My Account</p>
         <h1 className="max-w-[12ch] text-[clamp(40px,5vw,68px)] leading-[1.05]">Welcome back.</h1>
         <p className="mt-6 max-w-md text-[15px] leading-relaxed text-foreground/80">

@@ -11,11 +11,11 @@ const VALUES = [
   },
   {
     title: "Honest Ingredients",
-    body: "Cultured butter, Belgian chocolate, free-range eggs. Nothing we wouldn't bake with at home.",
+    body: "Real butter, good chocolate and seasonal fruit. Nothing we wouldn't bake with at home.",
   },
   {
     title: "Baked for Today",
-    body: "We bake every morning and deliver the same day across Dubai, so it arrives tasting like it should.",
+    body: "We bake every morning and deliver across Dubai, so it arrives tasting like it should.",
   },
 ];
 

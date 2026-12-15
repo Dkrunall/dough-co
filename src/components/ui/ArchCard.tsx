@@ -27,7 +27,7 @@ export default function ArchCard({ href, image, title, children }: Props) {
           )}
         />
       </Link>
-      <h3 className="mt-6 text-[15px] uppercase leading-snug tracking-[0.2em] md:text-lg">
+      <h3 className="mt-5 text-sm uppercase leading-snug tracking-[0.14em] md:mt-6 md:text-lg md:tracking-[0.2em]">
         <Link href={href} className="transition-colors hover:text-accent">
           {title}
         </Link>

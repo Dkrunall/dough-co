@@ -27,9 +27,7 @@ export default function Home() {
         </div>
 
         <div className="relative page-container flex min-h-[640px] flex-col justify-center py-20 md:min-h-[760px]">
-          <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.3em] text-foreground/75">
-            Artisanal Bakes
-          </p>
+          <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.3em] text-foreground/75">Artisanal Bakes</p>
           <h1 className="max-w-[4.3em] text-[clamp(60px,8vw,120px)] leading-[0.95] tracking-[-0.01em]">
             Made for Brighter Days.
           </h1>
@@ -39,33 +37,29 @@ export default function Home() {
           <ButtonLink href="/shop" className="mt-10 self-start">
             Shop Now
           </ButtonLink>
-
-          <div className="mt-16 flex items-center gap-4 text-[11px] tracking-[0.15em] text-foreground/70">
-            <span>01</span>
-            <span className="h-px w-14 bg-foreground/40" />
-            <span>03</span>
-          </div>
         </div>
       </section>
 
       {/* ── Our Collection ── */}
-      <section className="page-container py-20 md:py-24">
-        <div className="mb-12 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-6">
-            <h2 className="text-2xl uppercase tracking-[0.2em] md:text-[28px]">Our Collection</h2>
-            <span className="hidden h-px w-16 bg-foreground/50 sm:block" />
+      <section className="bg-background">
+        <div className="page-container py-20 md:py-24">
+          <div className="mb-12 flex items-center justify-between gap-6">
+            <div className="flex items-center gap-6">
+              <h2 className="text-2xl uppercase tracking-[0.2em] md:text-[28px]">Our Collection</h2>
+              <span className="hidden h-px w-16 bg-foreground/50 sm:block" />
+            </div>
+            <ArrowLink href="/shop">Explore All</ArrowLink>
           </div>
-          <ArrowLink href="/shop">Explore All</ArrowLink>
-        </div>
 
-        <div className="grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-4 md:gap-x-8">
-          {COLLECTION.map((item) => (
-            <ArchCard key={item.label} href={item.href} image={item.image} title={item.label}>
-              <ArrowLink href={item.href} className="mt-4">
-                Shop
-              </ArrowLink>
-            </ArchCard>
-          ))}
+          <div className="grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-4 md:gap-x-8">
+            {COLLECTION.map((item) => (
+              <ArchCard key={item.label} href={item.href} image={item.image} title={item.label}>
+                <ArrowLink href={item.href} className="mt-4">
+                  Shop
+                </ArrowLink>
+              </ArchCard>
+            ))}
+          </div>
         </div>
       </section>
 
